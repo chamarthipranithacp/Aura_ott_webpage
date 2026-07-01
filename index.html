@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraPlay Kids - Stream Cartoons, Magical Movies & Playful Learning</title>
+  <meta name="description" content="Safe, premium streaming portal for kids. Stream cartoons, Pixar blockbusters, anime, and play-along rhymes with interactive sing-along lyrics and did-you-know learning facts.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- --- EMBEDDED INLINE SVG ICON LIBRARY --- -->
+  <svg style="display: none;">
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+    </symbol>
+    <symbol id="icon-movies" viewBox="0 0 24 24">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+    </symbol>
+    <symbol id="icon-shows" viewBox="0 0 24 24">
+      <path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/>
+    </symbol>
+    <symbol id="icon-sports" viewBox="0 0 24 24">
+      <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v3c0 5.5 4.5 10 10 10h2c5.5 0 10-4.5 10-10V7c0-1.1-.9-2-2-2zm-12 5V7h2v3c0 1.1-.9 2-2 2zm10 0c-1.1 0-2-.9-2-2V7h2v3zm2-5h-2V3H7v2H5c-1.1 0-2 .9-2 2v3c0 5.5 4.5 10 10 10h2c5.5 0 10-4.5 10-10V7c0-1.1-.9-2-2-2z"/>
+    </symbol>
+    <symbol id="icon-watchlist" viewBox="0 0 24 24">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24">
+      <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+    </symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24">
+      <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+    </symbol>
+    <symbol id="icon-volume-up" viewBox="0 0 24 24">
+      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+    </symbol>
+    <symbol id="icon-volume-off" viewBox="0 0 24 24">
+      <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+    </symbol>
+    <symbol id="icon-fullscreen" viewBox="0 0 24 24">
+      <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+    </symbol>
+    <symbol id="icon-fullscreen-exit" viewBox="0 0 24 24">
+      <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
+    </symbol>
+    <symbol id="icon-replay-10" viewBox="0 0 24 24">
+      <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8zm-1.1 11H9.8v-3.7l-1.2.4v-.7l1.7-.6h.6V16zm3.3-2c0 .9-.2 1.5-.5 1.8-.3.3-.8.4-1.3.4s-.9-.1-1.2-.4c-.3-.3-.5-.9-.5-1.8v-1.3c0-.9.2-1.5.5-1.8.3-.3.8-.4 1.3-.4s1 .1 1.3.4c.3.3.5.9.5 1.8V14zm-1-.2v-.9c0-.6-.1-1-.2-1.1-.1-.1-.3-.2-.5-.2s-.4.1-.5.2c-.1.2-.2.5-.2 1.1v.9c0 .6.1 1 .2 1.1.1.1.3.2.5.2s.4-.1.5-.2c.1-.2.2-.6.2-1.1z"/>
+    </symbol>
+    <symbol id="icon-forward-10" viewBox="0 0 24 24">
+      <path d="M18 13c0 3.31-2.69 6-6 6s-6-2.69-6-6 2.69-6 6-6v4l5-5-5-5v4c-4.42 0-8 3.58-8 8s3.58 8 8 8 8-3.58 8-8h-2zm-8.1 3H8.8v-3.7l-1.2.4v-.7l1.7-.6h.6V16zm3.3-2c0 .9-.2 1.5-.5 1.8-.3.3-.8.4-1.3.4s-.9-.1-1.2-.4c-.3-.3-.5-.9-.5-1.8v-1.3c0-.9.2-1.5.5-1.8.3-.3.8-.4 1.3-.4s1 .1 1.3.4c.3.3.5.9.5 1.8V14zm-1-.2v-.9c0-.6-.1-1-.2-1.1-.1-.1-.3-.2-.5-.2s-.4.1-.5.2c-.1.2-.2.5-.2 1.1v.9c0 .6.1 1 .2 1.1.1.1.3.2.5.2s.4-.1.5-.2c.1-.2.2-.6.2-1.1z"/>
+    </symbol>
+  </svg>
+
+  <div class="app-container">
+    
+    <!-- --- LEFT SIDE NAVIGATION (Kids Layout) --- -->
+    <nav class="sidebar" id="sidebar-nav">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🎈</div>
+        <span class="logo-text" style="font-family: var(--font-display);">Aura Kids</span>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li class="menu-item active" data-tab="home">
+          <a href="#" class="menu-link">
+            <svg><use href="#icon-home"></use></svg>
+            <span class="menu-text">Home</span>
+          </a>
+        </li>
+        <li class="menu-item" data-tab="shows">
+          <a href="#" class="menu-link">
+            <svg><use href="#icon-shows"></use></svg>
+            <span class="menu-text">Cartoons</span>
+          </a>
+        </li>
+        <li class="menu-item" data-tab="movies">
+          <a href="#" class="menu-link">
+            <svg><use href="#icon-movies"></use></svg>
+            <span class="menu-text">Magic Movies</span>
+          </a>
+        </li>
+        <li class="menu-item" data-tab="sports">
+          <a href="#" class="menu-link">
+            <svg><use href="#icon-sports"></use></svg>
+            <span class="menu-text">Cartoon Games</span>
+          </a>
+        </li>
+        <li class="menu-item" data-tab="watchlist">
+          <a href="#" class="menu-link">
+            <svg><use href="#icon-watchlist"></use></svg>
+            <span class="menu-text">Favorites</span>
+          </a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <button class="user-profile-btn" id="open-profiles-btn">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80" alt="Avatar" class="profile-avatar" id="nav-profile-avatar">
+          <div class="profile-info">
+            <span class="profile-name" id="nav-profile-name">Luna 🦄</span>
+            <span class="profile-tier">Super Gold</span>
+          </div>
+        </button>
+      </div>
+    </nav>
+
+    <!-- --- MAIN VIEWPORT PANEL --- -->
+    <main class="main-content">
+      
+      <!-- --- HEADER BAR (Search and Kid Actions) --- -->
+      <header class="header-bar">
+        <div class="search-container">
+          <input type="text" placeholder="Search Doraemon, Frozen, Bluey, lyrics..." class="search-input" id="search-box">
+          <svg class="search-icon"><use href="#icon-search"></use></svg>
+          
+          <!-- Live Search Dropdown -->
+          <div class="search-results-panel" id="search-panel">
+            <!-- Results populated by JavaScript -->
+          </div>
+        </div>
+        
+        <div class="header-actions">
+          <button class="premium-btn">Kids Premium</button>
+          <button class="header-icon-btn">
+            <svg><use href="#icon-bell"></use></svg>
+            <span class="badge-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- --- TABS: DYNAMIC SECTIONS --- -->
+
+      <!-- 1. HOME TAB -->
+      <section class="tab-content active" id="home-tab">
+        <!-- Hero Carousel Banner -->
+        <div class="hero-carousel">
+          <div class="carousel-track" id="hero-track">
+            <!-- Banner items populated dynamically -->
+          </div>
+          
+          <!-- Banner Nav Indicators -->
+          <div class="carousel-indicator-list" id="hero-indicators">
+            <!-- Dots populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Kids Hubs (Disney Kids, Pixar, Anime, Learn) -->
+        <div class="hubs-section">
+          <div class="hubs-grid">
+            <div class="hub-card hub-originals" data-hub="disney">
+              <span class="hub-logo">Disney Kids</span>
+              <span class="hub-subtitle">Magical Worlds</span>
+            </div>
+            <div class="hub-card hub-blockbusters" data-hub="pixar">
+              <span class="hub-logo">Pixar</span>
+              <span class="hub-subtitle">Fun Adventures</span>
+            </div>
+            <div class="hub-card hub-classics" data-hub="anime">
+              <span class="hub-logo">Anime Land</span>
+              <span class="hub-subtitle">Favorite Heroes</span>
+            </div>
+            <div class="hub-card hub-sports" data-hub="learn">
+              <span class="hub-logo">Aura Learn</span>
+              <span class="hub-subtitle">Sing-Along Rhymes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Shelves -->
+        <div class="content-shelf" id="shelf-trending">
+          <div class="shelf-header">
+            <h2 class="shelf-title">Popular Cartoons</h2>
+            <a href="#" class="shelf-action">See All</a>
+          </div>
+          <div class="shelf-row-wrapper">
+            <button class="shelf-nav-btn nav-btn-prev">
+              <svg><use href="#icon-back"></use></svg>
+            </button>
+            <div class="shelf-row" id="row-trending">
+              <!-- Content cards populated dynamically -->
+            </div>
+            <button class="shelf-nav-btn nav-btn-next">
+              <svg style="transform: rotate(180deg);"><use href="#icon-back"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="content-shelf" id="shelf-top-movies">
+          <div class="shelf-header">
+            <h2 class="shelf-title">Magical Movies</h2>
+            <a href="#" class="shelf-action">See All</a>
+          </div>
+          <div class="shelf-row-wrapper">
+            <button class="shelf-nav-btn nav-btn-prev">
+              <svg><use href="#icon-back"></use></svg>
+            </button>
+            <div class="shelf-row" id="row-top-movies">
+              <!-- Content cards populated dynamically -->
+            </div>
+            <button class="shelf-nav-btn nav-btn-next">
+              <svg style="transform: rotate(180deg);"><use href="#icon-back"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="content-shelf" id="shelf-regional">
+          <div class="shelf-header">
+            <h2 class="shelf-title">Learn & Play</h2>
+            <a href="#" class="shelf-action">See All</a>
+          </div>
+          <div class="shelf-row-wrapper">
+            <button class="shelf-nav-btn nav-btn-prev">
+              <svg><use href="#icon-back"></use></svg>
+            </button>
+            <div class="shelf-row" id="row-regional">
+              <!-- Content cards populated dynamically -->
+            </div>
+            <button class="shelf-nav-btn nav-btn-next">
+              <svg style="transform: rotate(180deg);"><use href="#icon-back"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="content-shelf" id="shelf-sports-live">
+          <div class="shelf-header">
+            <h2 class="shelf-title">Live Cartoon Games</h2>
+            <a href="#" class="shelf-action">See All</a>
+          </div>
+          <div class="shelf-row-wrapper">
+            <button class="shelf-nav-btn nav-btn-prev">
+              <svg><use href="#icon-back"></use></svg>
+            </button>
+            <div class="shelf-row" id="row-sports-live">
+              <!-- Content cards populated dynamically -->
+            </div>
+            <button class="shelf-nav-btn nav-btn-next">
+              <svg style="transform: rotate(180deg);"><use href="#icon-back"></use></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CARTOONS TAB (Linked to 'shows' in routing) -->
+      <section class="tab-content" id="shows-tab">
+        <div class="grid-container">
+          <h1 class="grid-title">All Cartoons</h1>
+          <p class="grid-subtitle">Enjoy non-stop episodes of your favorite animated friends.</p>
+          <div class="tab-grid" id="grid-shows">
+            <!-- Shows cards dynamically filled -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MAGIC MOVIES TAB (Linked to 'movies' in routing) -->
+      <section class="tab-content" id="movies-tab">
+        <div class="grid-container">
+          <h1 class="grid-title">Magical Movies</h1>
+          <p class="grid-subtitle">Grab popcorn and watch full animated movies together!</p>
+          <div class="tab-grid" id="grid-movies">
+            <!-- Movie cards dynamically filled -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CARTOON GAMES TAB (Linked to 'sports' in routing) -->
+      <section class="tab-content" id="sports-tab">
+        <div class="grid-container">
+          <h1 class="grid-title">Cartoon games center</h1>
+          <p class="grid-subtitle">Watch interactive sports races and balloon contests between cartoon stars!</p>
+          
+          <div class="sports-hub-dashboard">
+            <!-- Live Ticker (Obstacle Games scoreboards) -->
+            <div class="live-ticker-container" id="live-ticker-wrap">
+              <div class="live-match-teams">
+                <div class="team-block">
+                  <div class="team-logo-dummy">🐶</div>
+                  <span class="team-name" id="ticker-team-a">Bluey Stars</span>
+                </div>
+                <div class="live-match-score">
+                  <span class="score-number" id="ticker-score-a">3</span>
+                  <span class="score-divider">-</span>
+                  <span class="score-number" id="ticker-score-b">4</span>
+                </div>
+                <div class="team-block">
+                  <div class="team-logo-dummy">🐱</div>
+                  <span class="team-name" id="ticker-team-b">Doraemon Team</span>
+                </div>
+              </div>
+              <div class="live-indicator-badge">
+                <div class="live-dot"></div>
+                <span>LIVE RACE</span>
+              </div>
+              <div class="live-match-time" id="ticker-match-time">Lap 3 - Final Round</div>
+              <div class="live-match-actions">
+                <button class="btn-primary" style="padding: 8px 18px; font-size: 0.8rem;" id="ticker-watch-live-btn">
+                  <svg style="width: 14px; height: 14px;"><use href="#icon-play"></use></svg>
+                  <span>Play Stream</span>
+                </button>
+              </div>
+            </div>
+            
+            <div class="tab-grid" id="grid-sports">
+              <!-- Sports cards -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FAVORITES TAB (Linked to 'watchlist' in routing) -->
+      <section class="tab-content" id="watchlist-tab">
+        <div class="grid-container">
+          <h1 class="grid-title">My Favorites</h1>
+          <p class="grid-subtitle">Cartoons and magic stories you have liked.</p>
+          
+          <div class="tab-grid" id="grid-watchlist">
+            <!-- Favorites items -->
+          </div>
+          
+          <div class="watchlist-empty" id="watchlist-empty-state">
+            <svg><use href="#icon-watchlist"></use></svg>
+            <h3 style="font-family: var(--font-display); font-size: 1.4rem;">No favorites saved yet</h3>
+            <p>Click the heart or save buttons on cartoons to build your collection!</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- --- DETAILS OVERLAY MODAL --- -->
+  <div class="modal-overlay" id="details-modal">
+    <div class="detail-modal-container">
+      <button class="modal-close-btn" id="close-details-btn">
+        <svg><use href="#icon-close"></use></svg>
+      </button>
+      
+      <div class="modal-hero-banner" id="modal-banner-img">
+        <div class="modal-hero-content">
+          <div class="modal-hero-left">
+            <h1 class="modal-title" id="modal-title-text">Cartoon Title</h1>
+            <div class="modal-meta-row">
+              <span class="modal-meta-tag" id="modal-rating-badge">★ 9.6</span>
+              <span id="modal-year-text">2026</span>
+              <span id="modal-duration-text">1 Season (12 Ep)</span>
+              <span id="modal-type-badge" class="modal-meta-tag" style="background: rgba(255,255,255,0.15);">Cartoon</span>
+            </div>
+          </div>
+          <div class="carousel-actions">
+            <button class="btn-primary" id="modal-play-btn">
+              <svg><use href="#icon-play"></use></svg>
+              <span>Play Cartoon</span>
+            </button>
+            <button class="btn-secondary" id="modal-watchlist-btn">
+              <svg id="modal-watchlist-icon"><use href="#icon-plus"></use></svg>
+              <span id="modal-watchlist-text">Save to Favorites</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="modal-content-details">
+        <div class="modal-main-info">
+          <div class="modal-section-title">What is it about?</div>
+          <p class="modal-description" id="modal-desc-text">Story description goes here.</p>
+          
+          <div class="modal-section-title" style="margin-top: 15px;">Characters Spotlight</div>
+          <div class="cast-row" id="modal-cast-row">
+            <!-- Dynamic cast avatars -->
+          </div>
+        </div>
+        
+        <div class="modal-secondary-info" id="modal-side-panel">
+          <div class="modal-section-title" id="side-panel-title">Episodes</div>
+          <div class="episodes-list" id="modal-episodes-list">
+            <!-- List of episodes -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- --- FULLSCREEN VIDEO PLAYER MODAL --- -->
+  <div class="player-modal" id="player-modal">
+    <div class="player-container" id="player-container-el">
+      <video class="html5-video" id="video-element" preload="metadata">
+        <source src="" type="video/mp4">
+        Your browser does not support HTML5 video formats.
+      </video>
+      
+      <!-- Video control overlays -->
+      <div class="player-controls-overlay" id="player-controls-overlay">
+        <div class="player-top-bar">
+          <button class="player-back-btn" id="player-back-btn">
+            <svg><use href="#icon-back"></use></svg>
+            <span id="player-video-title">Streaming Cartoon</span>
+          </button>
+        </div>
+        
+        <div class="player-bottom-bar">
+          <!-- Seek bar progress -->
+          <div class="seekbar-container" id="seekbar-control">
+            <div class="seekbar-track">
+              <div class="seekbar-progress" id="seekbar-progress">
+                <div class="seekbar-handle"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="player-buttons-row">
+            <div class="controls-left-side">
+              <button class="control-btn control-btn-play" id="player-play-btn">
+                <svg id="play-pause-icon"><use href="#icon-play"></use></svg>
+              </button>
+              
+              <button class="control-btn" id="player-rewind-btn">
+                <svg><use href="#icon-replay-10"></use></svg>
+              </button>
+              
+              <button class="control-btn" id="player-forward-btn">
+                <svg><use href="#icon-forward-10"></use></svg>
+              </button>
+              
+              <!-- Volume slider -->
+              <div class="volume-block">
+                <button class="control-btn" id="player-volume-btn">
+                  <svg id="player-volume-icon"><use href="#icon-volume-up"></use></svg>
+                </button>
+                <div class="volume-slider-bar" id="volume-slider">
+                  <div class="volume-slider-progress" id="volume-slider-progress"></div>
+                </div>
+              </div>
+              
+              <span class="time-display" id="player-time-display">0:00 / 0:00</span>
+            </div>
+            
+            <div class="controls-right-side">
+              <!-- Sing Along lyrics trigger -->
+              <button class="xray-toggle-btn" id="xray-panel-toggle">
+                <span class="logo-icon" style="width: 18px; height: 18px; font-size: 0.65rem; background: var(--text-main); color: var(--bg-primary); font-weight: 900; box-shadow: none;">🎵</span>
+                <span>SING ALONG</span>
+              </button>
+              
+              <button class="control-btn" id="player-fullscreen-btn">
+                <svg id="player-fullscreen-icon"><use href="#icon-fullscreen"></use></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Kids Interactive Side Drawer (Lyrics and did-you-know panel) -->
+      <div class="xray-panel-drawer" id="xray-drawer">
+        <h2 class="xray-drawer-title">
+          <span class="logo-icon" style="width: 24px; height: 24px; font-size: 0.85rem; background: var(--grad-primary); border-radius: 6px;">✨</span>
+          <span>Sing & Learn!</span>
+        </h2>
+        
+        <div class="modal-section-title">Who's On Screen?</div>
+        <div class="xray-actors-list" id="xray-scene-actors">
+          <!-- Active actors -->
+        </div>
+        
+        <div class="modal-section-title" style="margin-top: 15px;">Sing-Along Lyrics</div>
+        <div class="xray-music-box" id="xray-scene-music">
+          <!-- Active music and song lines -->
+        </div>
+        
+        <div class="modal-section-title" style="margin-top: 15px;">Did You Know?</div>
+        <div class="xray-trivia-box" id="xray-scene-trivia">
+          <!-- Active learning trivia facts -->
+        </div>
+      </div>
+      
+      <!-- Pause Mode Character Spotlight Strip -->
+      <div class="pause-xray-strip" id="pause-xray-strip">
+        <h3 class="xray-strip-title">Character Spotlight</h3>
+        <div class="xray-strip-row" id="pause-xray-strip-row">
+          <!-- Small cards loaded instantly on pause -->
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- --- PROFILE SELECTION OVERLAY MODAL --- -->
+  <div class="profile-selection-modal" id="profile-modal">
+    <div class="profile-box-container">
+      <h1 class="profile-modal-title" style="font-family: var(--font-display);">Who is Watching?</h1>
+      
+      <div class="profiles-list-row">
+        <!-- Unicorn profile -->
+        <div class="profile-card" data-profile-id="p1">
+          <img src="https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?auto=format&fit=crop&w=150&h=150&q=80" alt="Luna" class="profile-selection-avatar" style="border-color: #ec4899;">
+          <span class="profile-card-name">Luna 🦄</span>
+        </div>
+        <!-- Lion profile -->
+        <div class="profile-card" data-profile-id="p2">
+          <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=150&h=150&q=80" alt="Leo" class="profile-selection-avatar" style="border-color: #ff9f00;">
+          <span class="profile-card-name">Leo 🦁</span>
+        </div>
+        <!-- Astronaut profile -->
+        <div class="profile-card" data-profile-id="p3">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=150&h=150&q=80" alt="Nova" class="profile-selection-avatar" style="border-color: #00f0ff;">
+          <span class="profile-card-name">Nova 🚀</span>
+        </div>
+      </div>
+      
+      <button class="btn-secondary" style="margin: 0 auto; display: block;" id="manage-profiles-close-btn">
+        Close / Manage Profiles
+      </button>
+    </div>
+  </div>
+
+  <!-- Load script resources -->
+  <script src="mockData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
